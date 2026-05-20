@@ -5,7 +5,7 @@ spring:
     config:
       server:
         git:
-          uri: ${CONFIG_REPO_URI:file:///C:/Users/Imber/Desktop/healthcare-config}
+          uri: ${CONFIG_REPO_URI:https://github.com/alexandre-imbernon/healthcare-config.git}
           default-label: master
     consul:
       host: ${CONSUL_HOST:localhost}
