@@ -1,0 +1,231 @@
+{
+  "info": {
+    "name": "Healthcare - Patient API",
+    "description": "Collection de tests pour l'API Patient (Spring Boot)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8085",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Add patient - Jean Dupont",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Jean\",\n  \"lastName\": \"Dupont\",\n  \"email\": \"jean.dupont@example.com\",\n  \"phoneNumber\": \"0612345678\",\n  \"address\": \"12 rue de la Paix, 75002 Paris\",\n  \"gender\": \"M\",\n  \"birthDate\": \"1985-04-12\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/patients",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients"]
+        }
+      }
+    },
+    {
+      "name": "Add patient - Marie Lefevre",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Marie\",\n  \"lastName\": \"Lefevre\",\n  \"email\": \"marie.lefevre@example.com\",\n  \"phoneNumber\": \"0623456789\",\n  \"address\": \"45 avenue Victor Hugo, 75016 Paris\",\n  \"gender\": \"F\",\n  \"birthDate\": \"1992-09-23\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/patients",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients"]
+        }
+      }
+    },
+    {
+      "name": "Add patient - Karim Benali",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Karim\",\n  \"lastName\": \"Benali\",\n  \"email\": \"karim.benali@example.com\",\n  \"phoneNumber\": \"0634567890\",\n  \"address\": \"8 boulevard de la République, 13001 Marseille\",\n  \"gender\": \"M\",\n  \"birthDate\": \"1978-02-15\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/patients",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients"]
+        }
+      }
+    },
+    {
+      "name": "Add patient - Conflict (duplicate email)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Jean\",\n  \"lastName\": \"Dupont\",\n  \"email\": \"jean.dupont@example.com\",\n  \"phoneNumber\": \"0699999999\",\n  \"address\": \"Autre adresse\",\n  \"gender\": \"M\",\n  \"birthDate\": \"1990-01-01\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/patients",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients"]
+        },
+        "description": "Doit renvoyer 409 Conflict (email déjà existant)"
+      }
+    },
+    {
+      "name": "Add patient - Validation error",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"\",\n  \"lastName\": \"Test\",\n  \"email\": \"not-an-email\",\n  \"phoneNumber\": \"123\",\n  \"address\": \"\",\n  \"gender\": \"\",\n  \"birthDate\": \"2099-01-01\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/patients",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients"]
+        },
+        "description": "Doit renvoyer 400 Bad Request (multiples violations de @Valid)"
+      }
+    },
+    {
+      "name": "Get all patients",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/patients",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients"]
+        }
+      }
+    },
+    {
+      "name": "Get patient by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/patients/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients", "1"]
+        }
+      }
+    },
+    {
+      "name": "Search patients - 'du'",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/patients/search?q=du",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients", "search"],
+          "query": [
+            {
+              "key": "q",
+              "value": "du"
+            }
+          ]
+        },
+        "description": "Doit retourner Jean Dupont"
+      }
+    },
+    {
+      "name": "Search patients - 'ali'",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/patients/search?q=ali",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients", "search"],
+          "query": [
+            {
+              "key": "q",
+              "value": "ali"
+            }
+          ]
+        },
+        "description": "Doit retourner Karim Benali"
+      }
+    },
+    {
+      "name": "Search patients - 'MARIE' (case insensitive)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/patients/search?q=MARIE",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients", "search"],
+          "query": [
+            {
+              "key": "q",
+              "value": "MARIE"
+            }
+          ]
+        },
+        "description": "Doit retourner Marie Lefevre (insensible à la casse)"
+      }
+    },
+    {
+      "name": "Update patient",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"firstName\": \"Jean\",\n  \"lastName\": \"Dupont\",\n  \"email\": \"jean.dupont@example.com\",\n  \"phoneNumber\": \"0611111111\",\n  \"address\": \"Nouvelle adresse, 75001 Paris\",\n  \"gender\": \"M\",\n  \"birthDate\": \"1985-04-12\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/patients",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients"]
+        }
+      }
+    },
+    {
+      "name": "Delete patient",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/patients/3",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients", "3"]
+        }
+      }
+    }
+  ]
+}
